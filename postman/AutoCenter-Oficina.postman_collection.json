@@ -1,0 +1,887 @@
+{
+  "info": {
+    "name": "AutoCenter Oficina API",
+    "description": "Coleção Postman gerada a partir das rotas do projeto Apii sem alterar o código nem o funcionamento.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Conexão",
+      "item": [
+        {
+          "name": "Health / Teste Oficina",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teste-oficina",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teste-oficina"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Login Oficina",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login-oficina",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login-oficina"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Validar Sessão",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/validar-sessao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "validar-sessao"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Recuperar Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"urlRecoverPassword\": \"http://localhost:3000/recover\",\n  \"email\": \"user@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/recuperar-login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recuperar-login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Validar Chave Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"recoverPassword\": \"your-reset-key\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/validar-chave-login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "validar-chave-login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Login",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"recoverPassword\": \"your-reset-key\",\n  \"password\": \"newpass123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/atualizar-login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "atualizar-login"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Criar Cliente",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cliente Exemplo\",\n  \"email\": \"cliente@example.com\",\n  \"password\": \"senha123\",\n  \"situationId\": \"1\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cliente",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cliente"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cliente?page=1&limite=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cliente"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limite",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Cliente por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cliente/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cliente",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Cliente",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cliente Atualizado\",\n  \"email\": \"cliente-atualizado@example.com\",\n  \"password\": \"novaSenha123\",\n  \"situationId\": \"1\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cliente/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cliente",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Senha do Cliente",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"novaSenha123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/senha-cliente/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "senha-cliente",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar Cliente",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cliente/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cliente",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Situações de Cliente",
+      "item": [
+        {
+          "name": "Criar Situação Cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nameSituation\": \"Ativo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/status-cliente",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status-cliente"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Situações Cliente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/status-cliente?page=1&limite=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status-cliente"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limite",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Situação Cliente por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/status-cliente/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status-cliente",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Situação Cliente",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nameSituation\": \"Inativo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/status-cliente/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status-cliente",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar Situação Cliente",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/status-cliente/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status-cliente",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categorias de Serviço",
+      "item": [
+        {
+          "name": "Criar Categoria Serviço",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Lavagem\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categoria-servico",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categoria-servico"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Categorias Serviço",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categoria-servico?page=1&limite=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categoria-servico"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limite",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Categoria Serviço por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categoria-servico/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categoria-servico",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Categoria Serviço",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Manutenção\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categoria-servico/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categoria-servico",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar Categoria Serviço",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categoria-servico/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categoria-servico",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Situações de Serviço",
+      "item": [
+        {
+          "name": "Criar Status Serviço",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ativo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/status-servico",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status-servico"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Status Serviço",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/status-servico?page=1&limite=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status-servico"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limite",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Status Serviço por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/status-servico/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status-servico",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Status Serviço",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Inativo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/status-servico/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status-servico",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar Status Serviço",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/status-servico/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status-servico",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Serviços",
+      "item": [
+        {
+          "name": "Criar Serviço",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Troca de óleo\",\n  \"slug\": \"troca-de-oleo\",\n  \"description\": \"Troca de óleo e filtro\",\n  \"price\": 150.0,\n  \"productCategoryId\": 1,\n  \"productSituationId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/servico",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servico"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Serviços",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/servico?page=1&limite=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servico"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limite",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Serviço por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/servico/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servico",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Serviço",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Troca de óleo premium\",\n  \"slug\": \"troca-de-oleo-premium\",\n  \"description\": \"Troca de óleo com óleo sintético\",\n  \"price\": 220.0,\n  \"productCategoryId\": 1,\n  \"productSituationId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/servico/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servico",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar Serviço",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/servico/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servico",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
